@@ -1,0 +1,22 @@
+print("=== Статус заказа ===")
+status = input("Введите статус (pending, processing, shipped, delivered, cancelled): "). lower()
+
+match status:
+    case "pending":
+        text = "    В ожидании. Заказ принят и ждет обработки."
+    case "processing":
+        text = "    В обработке. Заказ собирают."
+    case "shipped":
+        text = "    Отправленно. Ожидайте заказ."
+    case "delivered":
+        text = "    Доставленно! Заказ успешно доставлен."
+    case "cancelled":
+        text = "     Отмененно! Заказ отменен."
+    case _:
+        text = "     Ошибка! Неизвестный статус! "
+
+print("\n" + "="*35)
+print("       СТАТУС ВАШЕГО ЗАКАЗА")
+print("="*35)
+print(text)
+print("="*35)
