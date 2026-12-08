@@ -1,0 +1,41 @@
+print("=== Меню кафе ===")
+print("1. Кофе - 120 руб.")
+print("==================")
+print("2. Чай - 80 руб.")
+print("==================")
+print("3. Сок - 100 руб.")
+print("==================")
+print("4. Вода - 50 руб.")
+print("==================")
+print("5. Лимонад - 90 руб.")
+print("==================")
+
+
+choice = int(input("Выберите номер напитка: "))
+qty = int(input("Введите кол-во порций: "))
+
+match choice:
+    case 1: name, price = "Кофе", 120
+    case 2: name, price = "Чай", 80
+    case 3: name, price = "Сок", 100
+    case 4: name, price = "Вода", 50
+    case 5: name, price = "Лимонад", 90
+    case _:
+        print("Ошибка! Такого напитка нету! ")
+
+        exit()
+
+if qty % 10 == 1 and qty % 100 != 11:
+    word = "порция"
+elif 2 <= qty % 10 <= 4 and not (12 <= qty % 100 <=14):
+    word = "порции"
+else:
+    word = "порций"
+
+total = price * qty
+
+print("\n--- Ваш ЗАКАЗ ---")
+print(f"Напиток: {name}")
+print(f"Цена за 1 шт: {price} руб")
+print(f"Итого к оплате: {total} руб")
+print("Спасибо за заказ!")
